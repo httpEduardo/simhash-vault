@@ -1,30 +1,24 @@
-# SimHash Vault
+# SimHash Deduplicator
 
-SimHash Vault fingerprints text lines and clusters near-duplicates using Hamming distance.
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
 
-## What it does
+**Find near-duplicate text with compact SimHash fingerprints.**
 
-- Builds 64-bit SimHash signatures from token frequency.
-- Clusters documents with distance <= threshold using union-find.
-- Prints compact cluster summaries and optional fingerprints.
+SimHash Deduplicator creates a 64-bit fingerprint for each input line and groups lines that are close in Hamming distance. It is useful for lightweight deduplication and finding repeated text in datasets.
 
 ## Quick start
 
 ```bash
-python simhash_vault.py --input sample_data.txt --max-distance 3
+python simhash_deduplicator.py --input sample_data.txt --max-distance 3
 ```
 
-## Options
+Each non-empty line is treated as a document. Use `--min-tokens` to skip short lines and `--show-fp` to include the fingerprint in the report.
 
-- `--input`: Text file with one document per line.
-- `--max-distance`: Max Hamming distance for clustering (default: 3).
-- `--min-tokens`: Skip lines with fewer tokens (default: 3).
-- `--show-fp`: Include 64-bit fingerprints in output.
+## How it works
 
-## Output
+The tool tokenizes each line, builds its SimHash, and clusters fingerprints within the selected distance. Larger distance values group more dissimilar text; review the results before removing content.
 
-Clusters are listed by size, with indices and a short preview.
+## License
 
-## Notes
-
-SimHash is best for near-duplicate detection and lightweight dedup pipelines.
+[MIT](LICENSE)
